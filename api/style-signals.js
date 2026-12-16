@@ -80,7 +80,7 @@ function toDiscoverySignal(result, city, index, trendKeywords) {
     signal: description.slice(0, 220),
     query,
     pieces: [],
-    freshness: "Current public social search ranking",
+    freshness: "Public social post",
     capturedAt: new Date().toISOString(),
     rights: "Platform-hosted public post; original source remains linked",
     confidence: "discovery",

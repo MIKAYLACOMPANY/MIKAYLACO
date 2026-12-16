@@ -20,8 +20,8 @@ Build a fashion intelligence product, not a travel blog, SaaS dashboard, or gene
 
 - Keep the product name in uppercase: `MIKAYLA`.
 - Use the primary line `Every city has its own dress code.` or the product line `Dress the City` only where each has a clear role.
-- Prefer ivory, black, warm grey, and one restrained metallic accent.
-- Use a high-contrast editorial serif for display type and a quiet sans serif for interface text.
+- Use black `#0A0A0A`, white `#FFFFFF`, and surface `#F5F5F5`. Add a strictly neutral grey only for a border or muted text. Do not use ivory, warm grey, or gold.
+- Use Playfair Display for display type and Inter for interface text.
 - Use generous whitespace, strong alignment, thin rules, and deliberate image crops.
 - Avoid gradients, glass effects, rounded SaaS cards, oversized shadows, emoji, novelty icons, and crowded navigation.
 - Avoid empty luxury. A beautiful screen that does not help the user discover, plan, reuse, or shop is incomplete.

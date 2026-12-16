@@ -2,8 +2,8 @@
 // Endpoint: POST /api/analyze
 // Body: { imageUrl?, imageBase64?, mediaType?, city? }
 //
-// Identifies every piece in a photo, scores trend relevance for the city,
-// and returns budget-tiered shopping links for each piece.
+// Identifies every piece in a photo and returns similar shopping links for each piece.
+// City notes are editorial context. Do not present them as a live trend ranking.
 // Required: ANTHROPIC_API_KEY
 
 const CORS_HEADERS = {
@@ -61,25 +61,25 @@ function buildTieredLinks(piece) {
 }
 
 const CITY_CONTEXT = {
-  paris:            'Paris 2026: quiet luxury, French girl aesthetic dominating TikTok. Ballet flats replaced trainers. Wide-leg trousers, silk camisoles, mini structured bags. Tags: #parisianstyle #frenchgirl #quietluxury. Avoid: matching sets, crossbody at dinner.',
-  milan:            'Milan 2026: polished editorial. Sharp blazers on Navigli canal backdrops. Pointed-toe loafers everywhere, gold jewellery stacking. Tags: #italianstyle #milanfashion. Avoid: sporty shoes off-gym.',
-  rome:             'Rome 2026: Roman Holiday aesthetic. Floral midi dresses, straw hats, linen for day, smart casual for dinner. Modesty required for churches. Tags: #romestyle #dolcevita.',
-  santorini:        'Santorini 2026: white-and-blue aesthetic. White linen maxi dresses, flat leather sandals, raffia, gold. Tags: #santorini #greeksummer.',
-  mykonos:          'Mykonos 2026: boho-luxe beach club. Linen co-ords by day, embellished minis at sunset. Tags: #mykonos #beachclub.',
-  ibiza:            'Ibiza 2026: White Isle boho-luxe. Crochet, linen wide-leg, maxi dresses. White dress = island uniform. Tags: #ibiza #whiteisle.',
-  'french riviera': 'French Riviera 2026: Cote d Azur old money. Breton stripe + navy + gold = never wrong. Tags: #cotedazur #frenchriviera.',
-  nice:             'Nice 2026: Breton stripe is the local uniform. Navy and white always appropriate. Tags: #nice #cotedazur.',
-  'amalfi coast':   'Amalfi Coast 2026: coastal grandmother + dolce vita. Linen non-negotiable, flat sandals only. Tags: #amalficoast.',
-  positano:         'Positano 2026: dolce vita. Linen co-ords, flat Capri sandals, raffia. Natural materials. Tags: #positano.',
-  dubrovnik:        'Dubrovnik 2026: Adriatic chic. Smart casual — Old City walls are a fashion runway. Tags: #dubrovnik.',
-  lisbon:           'Lisbon 2026: Portuguese tile aesthetic. Wear layers, Atlantic wind real. Loafers dominate. Tags: #lisbon.',
-  barcelona:        'Barcelona 2026: Mediterranean chic, bold colour. Espadrilles, woven bags, bold prints. Tags: #barcelonastyle.',
-  amsterdam:        'Amsterdam 2026: Scandi-Dutch minimalism. Earth tones, boxy silhouettes, cycling-proof. Tags: #amsterdamstyle.',
-  'new york':       'New York 2026: old money + downtown cool. Wide-leg trousers, clean trainers, luxury bags. Tags: #nycstyle.',
-  new_york:         'New York 2026: old money + downtown cool. Tags: #nycstyle.',
-  tokyo:            'Tokyo 2026: Harajuku + minimal Japanese. Immaculate presentation mandatory. Tags: #tokyostyle.',
-  dubai:            'Dubai 2026: luxury modest glamour. Wide-leg palazzo sets, embellished pieces. Tags: #dubaistyle.',
-  london:           'London 2026: eclectic layering, Notting Hill chic. Chunky loafers, oversized blazers. Tags: #londonstyle.',
+  paris:            'Paris: tailored layers, ballet flats, wide-leg trousers, silk camisoles, and small structured bags.',
+  milan:            'Milan: sharp blazers, pointed-toe loafers, and fine jewellery in a polished proportion.',
+  rome:             'Rome: floral midi dresses, straw hats, and linen by day, with a smarter finish for dinner. Covered shoulders for churches.',
+  santorini:        'Santorini: white linen, flat leather sandals, raffia, and fine gold jewellery.',
+  mykonos:          'Mykonos: linen sets by day and a more dressed silhouette in the evening.',
+  ibiza:            'Ibiza: crochet, linen, wide-leg trousers, and long dresses in light colours.',
+  'french riviera': 'French Riviera: navy, white, and Breton stripes, with gold jewellery as a quiet accent.',
+  nice:             'Nice: navy and white, including the Breton stripe, in an easy coastal proportion.',
+  'amalfi coast':   'Amalfi Coast: linen and flat sandals suited to hills and heat.',
+  positano:         'Positano: linen sets, flat sandals, and raffia.',
+  dubrovnik:        'Dubrovnik: smart casual pieces that can walk the old city.',
+  lisbon:           'Lisbon: light layers and loafers for hills and Atlantic wind.',
+  barcelona:        'Barcelona: colour, espadrilles, woven bags, and prints.',
+  amsterdam:        'Amsterdam: earth tones, boxy layers, and pieces that work on a bike.',
+  'new york':       'New York: wide-leg trousers, a clean shoe, and a considered bag.',
+  new_york:         'New York: wide-leg trousers, a clean shoe, and a considered bag.',
+  tokyo:            'Tokyo: precise proportions and a finished presentation.',
+  dubai:            'Dubai: light coverage, wide-leg sets, and a modest evening finish.',
+  london:           'London: layered tailoring, loafers, and an oversized blazer.',
 };
 
 exports.handler = async function(event) {
@@ -98,20 +98,17 @@ exports.handler = async function(event) {
       headers: CORS_HEADERS,
       body: JSON.stringify({
         _demo: true,
-        overall_vibe: 'Your look has been received — AI analysis coming soon',
-        aesthetic_label: 'Style in progress',
-        overall_rating: 'Chic',
-        rating_reason: 'AI-powered outfit analysis will be live shortly.',
+        overall_vibe: 'Your look was received. Visual analysis is not configured in this environment.',
+        aesthetic_label: 'Not analysed',
+        overall_rating: '',
+        rating_reason: 'Visual analysis is not configured in this environment.',
         trend_relevance: {
           city: demoCity,
-          score: 85,
-          verdict: 'Full city trend analysis will activate once AI is configured.',
-          key_trend_alignment: ['Quiet Luxury', 'Euro Summer'],
-          what_locals_notice: 'AI trend scoring coming soon',
+          verdict: 'No live trend signal is connected for this request.',
         },
         pieces: [],
         missing_pieces: [],
-        city_styling_tip: 'AI-powered styling tips will appear here once fully activated.',
+        city_styling_tip: '',
       }),
     };
   }
@@ -133,11 +130,13 @@ exports.handler = async function(event) {
     : { type: 'image', source: { type: 'url', url: imageUrl } };
 
   const cityKey     = city.toLowerCase().replace(/\s+/g, ' ').trim();
-  const cityContext = CITY_CONTEXT[cityKey] || CITY_CONTEXT[cityKey.replace(/ /g, '_')] || `${city} 2026: current local fashion trends.`;
+  const cityContext = CITY_CONTEXT[cityKey] || CITY_CONTEXT[cityKey.replace(/ /g, '_')] || `${city}: dress for the climate, the walking, and the occasion.`;
 
-  const systemPrompt = `You are MIKAYLA — a world-class AI fashion stylist and visual style analyst. You identify every clothing piece, shoe, bag, and accessory in outfit photos with expert precision, then rate their trend relevance for the specific city provided.
+  const systemPrompt = `You are MIKAYLA, a fashion stylist and visual style analyst. Identify every clothing piece, shoe, bag, and accessory in the outfit photo, then describe how the look relates to the destination.
 
-Current trend intelligence for ${city}: ${cityContext}
+City styling notes for ${city}: ${cityContext}
+
+These notes are editorial context, not a live ranking. Do not claim that a piece or look is trending, rising, viral, or dominating a platform unless the user message includes live signal data that says so. Do not invent prices.
 
 Respond ONLY with clean valid JSON. No markdown, no explanation outside the JSON.`;
 
@@ -146,12 +145,12 @@ Respond ONLY with clean valid JSON. No markdown, no explanation outside the JSON
 Return ONLY this exact JSON (no other text):
 {
   "overall_vibe": "One evocative sentence — make it feel like a fashion editor wrote it",
-  "aesthetic_label": "The TikTok/Instagram aesthetic this outfit fits e.g. 'quiet luxury', 'coastal grandmother', 'old money'",
+  "aesthetic_label": "A short style name for this outfit, such as quiet tailoring or coastal linen",
   "trend_relevance": {
     "city": "${city}",
-    "score": 84,
-    "verdict": "Specific sentence about how this look lands in ${city} right now",
-    "key_trend_alignment": ["trend1", "trend2"],
+    "score": null,
+    "verdict": "How this look relates to ${city}. Do not claim it is trending unless live signals were provided.",
+    "key_trend_alignment": [],
     "what_locals_notice": "One observation about how a local would read this outfit"
   },
   "pieces": [
@@ -163,15 +162,15 @@ Return ONLY this exact JSON (no other text):
       "material_guess": "wool blend",
       "style_notes": "Relaxed fit, structured shoulders — the silhouette doing all the work",
       "brand_guess": "Looks like Toteme, Sandro, or Mango",
-      "trend_score": 91,
-      "trend_note": "Why this specific piece is or isn't on trend in ${city}",
+      "trend_score": null,
+      "trend_note": "A styling note for this piece in ${city}. Do not claim it is trending.",
       "search_query": "camel oversized double breasted blazer women",
       "search_query_luxury": "camel oversized blazer Toteme Sandro women",
       "search_query_mid": "camel oversized blazer women relaxed fit",
       "search_query_budget": "camel blazer women oversized",
-      "price_luxury": "$280–$850",
-      "price_mid": "$80–$200",
-      "price_budget": "$35–$80"
+      "price_luxury": "",
+      "price_mid": "",
+      "price_budget": ""
     }
   ],
   "missing_pieces": [
@@ -182,7 +181,7 @@ Return ONLY this exact JSON (no other text):
       "search_query_luxury": "luxury version search",
       "search_query_mid": "mid version search",
       "search_query_budget": "budget version search",
-      "price_range": "$40–$180",
+      "price_range": "",
       "priority": "high"
     }
   ],
@@ -194,8 +193,11 @@ Return ONLY this exact JSON (no other text):
 Rules:
 - Identify EVERY visible item including jewellery, belt, hat, sunglasses
 - Be very specific on cuts, colours, and materials — vague descriptions don't help
-- trend_score is 0–100 integer
+- Set trend_score to null. Do not invent a trend score or a price.
+- Leave price_luxury, price_mid, price_budget, and price_range empty
 - search_query_luxury should name luxury brands; search_query_budget should use generic terms
+- Do not describe retailer search links as exact matches
+- Do not claim the look is trending, viral, or dominating a social platform
 - Give exactly 1–3 missing_pieces
 - overall_rating must be exactly one of: Chic, Nearly There, Needs Work`;
 

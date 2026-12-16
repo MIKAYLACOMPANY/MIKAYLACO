@@ -21,31 +21,39 @@
 
   var studioDefaults = {
     tops: [
-      { id: "top-white-shirt", name: "Crisp white shirt", note: "The city-neutral foundation", price: 98, query: "women crisp white cotton shirt" },
-      { id: "top-silk-cami", name: "Silk camisole", note: "A refined evening base", price: 148, query: "women silk camisole" },
-      { id: "top-knit", name: "Fine neutral knit", note: "Soft structure for cooler streets", price: 120, query: "women fine neutral knit top" }
+      { id: "top-white-shirt", name: "Crisp white shirt", note: "The city-neutral foundation", query: "women crisp white cotton shirt" },
+      { id: "top-silk-cami", name: "Silk camisole", note: "A refined evening base", query: "women silk camisole" },
+      { id: "top-knit", name: "Fine neutral knit", note: "Soft structure for cooler streets", query: "women fine neutral knit top" }
     ],
     bottoms: [
-      { id: "bottom-trouser", name: "Wide-leg trouser", note: "Tailored without feeling formal", price: 168, query: "women tailored wide leg trouser" },
-      { id: "bottom-denim", name: "Straight-leg denim", note: "Relaxed, clean, city-ready", price: 135, query: "women straight leg denim" },
-      { id: "bottom-midi", name: "Fluid midi skirt", note: "Movement with a quiet line", price: 145, query: "women fluid midi skirt" }
+      { id: "bottom-trouser", name: "Wide-leg trouser", note: "Tailored without feeling formal", query: "women tailored wide leg trouser" },
+      { id: "bottom-denim", name: "Straight-leg denim", note: "Relaxed, clean, city-ready", query: "women straight leg denim" },
+      { id: "bottom-midi", name: "Fluid midi skirt", note: "Movement with a quiet line", query: "women fluid midi skirt" }
     ],
     shoes: [
-      { id: "shoe-loafer", name: "Leather loafer", note: "Polished enough to walk all day", price: 190, query: "women leather loafer" },
-      { id: "shoe-flat", name: "Ballet flat", note: "The low-profile city shoe", price: 155, query: "women leather ballet flat" },
-      { id: "shoe-heel", name: "Kitten heel", note: "An evening shift without excess", price: 210, query: "women kitten heel" }
+      { id: "shoe-loafer", name: "Leather loafer", note: "Polished enough to walk all day", query: "women leather loafer" },
+      { id: "shoe-flat", name: "Ballet flat", note: "The low-profile city shoe", query: "women leather ballet flat" },
+      { id: "shoe-heel", name: "Kitten heel", note: "An evening shift without excess", query: "women kitten heel" }
     ],
     bags: [
-      { id: "bag-shoulder", name: "Compact shoulder bag", note: "Structured and hands-free", price: 240, query: "women structured shoulder bag" },
-      { id: "bag-woven", name: "Woven day bag", note: "A natural coastal texture", price: 175, query: "women woven day bag" },
-      { id: "bag-tophandle", name: "Top-handle bag", note: "A sharper finish for dinner", price: 260, query: "women structured top handle bag" }
+      { id: "bag-shoulder", name: "Compact shoulder bag", note: "Structured and hands-free", query: "women structured shoulder bag" },
+      { id: "bag-woven", name: "Woven day bag", note: "A natural coastal texture", query: "women woven day bag" },
+      { id: "bag-tophandle", name: "Top-handle bag", note: "A sharper finish for dinner", query: "women structured top handle bag" }
     ],
     accessories: [
-      { id: "acc-hoops", name: "Sculptural gold hoops", note: "One decisive point of light", price: 68, query: "women sculptural gold hoop earrings" },
-      { id: "acc-sunglasses", name: "Oval sunglasses", note: "A clean, current proportion", price: 95, query: "women oval sunglasses" },
-      { id: "acc-scarf", name: "Silk scarf", note: "Colour without adding bulk", price: 85, query: "women printed silk scarf" }
+      { id: "acc-hoops", name: "Sculptural gold hoops", note: "One decisive point of light", query: "women sculptural gold hoop earrings" },
+      { id: "acc-sunglasses", name: "Oval sunglasses", note: "A clean, current proportion", query: "women oval sunglasses" },
+      { id: "acc-scarf", name: "Silk scarf", note: "Colour without adding bulk", query: "women printed silk scarf" }
     ]
   };
+
+  function shopDisclosure() {
+    return '<p class="affiliate-disclosure">MIKAYLA may earn a commission if you buy through these links, at no extra cost to you.</p>';
+  }
+
+  function shopAnchor(retailer, query, source, inner, extraClass) {
+    return '<a' + (extraClass ? ' class="' + extraClass + '"' : '') + ' href="' + escapeHTML(shopLink(retailer, query, source)) + '" target="_blank" rel="sponsored noopener">' + inner + '</a>';
+  }
 
   function readStore(key, fallback) {
     try {
@@ -73,10 +81,6 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
-  }
-
-  function slug(value) {
-    return String(value || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
   function uid(prefix) {
@@ -124,16 +128,13 @@
     if (item && item.image && sourceUrl) {
       return '<a class="source-image-link" href="' + escapeHTML(sourceUrl) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + escapeHTML(item.image) + '" alt="' + escapeHTML(item.title || item.city + " style reference") + '"><span>View on ' + escapeHTML(platform) + ' ↗</span></a>';
     }
-    return '<span><small>' + escapeHTML(item.city || "City edit") + '</small><br>' + escapeHTML(item.title || "MIKAYLA editorial interpretation") + '</span>';
+    return "";
   }
 
-  function fallbackCitySignals(city) {
-    var search = "https://www.pinterest.com/search/pins/?q=" + encodeURIComponent(city + " women street style outfit");
-    return [
-      { id: "interpretation-" + slug(city) + "-day", city: city, sourceUrl: search, creator: "MIKAYLA", source: "Editorial interpretation", title: "The city day edit", signal: "A polished daytime silhouette shaped around the destination, season, and current weather.", pieces: ["City-ready layer", "Refined day base", "Low-profile shoe", "Structured day bag", "Sunglasses"] },
-      { id: "interpretation-" + slug(city) + "-dinner", city: city, sourceUrl: search, creator: "MIKAYLA", source: "Editorial interpretation", title: "The dinner edit", signal: "An elevated evening direction designed to feel intentional without becoming formalwear.", pieces: ["Evening silhouette", "Refined heel or flat", "Compact bag", "Sculptural jewellery"] },
-      { id: "interpretation-" + slug(city) + "-statement", city: city, sourceUrl: search, creator: "MIKAYLA", source: "Editorial interpretation", title: "The fashion-forward edit", signal: "A stronger proportion or accessory story for travellers who want a more directional interpretation.", pieces: ["Directional main piece", "Clean base", "Statement accessory", "Polished shoe"] }
-    ];
+  function isCuratedLook(item) {
+    if (!item || !item.image || !item.sourceUrl) return false;
+    if (item.source === "Editorial interpretation") return false;
+    return String(item.id || "").indexOf("interpretation-") !== 0;
   }
 
   function hydratePinterest() {
@@ -202,10 +203,13 @@
   }
 
   function editorialCard(item) {
+    if (!isCuratedLook(item)) return "";
+    var embed = sourceEmbed(item);
+    if (!embed) return "";
     var saved = state.savedInspiration.some(function (candidate) { return candidate.id === item.id; });
     var platform = sourcePlatform(item.sourceUrl);
     return '<article class="editorial-card" data-card-id="' + escapeHTML(item.id) + '">' +
-      '<div class="editorial-card-source">' + sourceEmbed(item) + '</div>' +
+      '<div class="editorial-card-source">' + embed + '</div>' +
       '<div class="editorial-card-copy"><div class="editorial-card-meta"><span>' + escapeHTML(item.city) + '</span><span>' + escapeHTML(item.creator || item.source) + ' · <a href="' + escapeHTML(item.sourceUrl) + '" target="_blank" rel="noopener">' + escapeHTML(platform) + ' ↗</a></span></div>' +
       '<h3>' + escapeHTML(item.title) + '</h3>' +
       '<div class="editorial-card-actions"><button type="button" data-open-look="' + escapeHTML(item.id) + '">Scan & shop this look →</button>' +
@@ -232,8 +236,14 @@
     var container = document.getElementById("home-feed");
     if (!container) return;
     var priority = ["Paris", "Milan", "Positano", "Santorini", "London", "Dubai"];
-    var items = priority.map(function (city) {
-      return feed.find(function (item) { return item.city === city; }) || fallbackCitySignals(city)[0];
+    var seen = {};
+    var items = [];
+    priority.concat(feed.map(function (item) { return item.city; })).forEach(function (city) {
+      if (seen[city]) return;
+      var match = feed.find(function (item) { return item.city === city && isCuratedLook(item); });
+      if (!match) return;
+      seen[city] = true;
+      items.push(match);
     });
     container.innerHTML = items.map(editorialCard).join("");
     bindEditorialCards(container);
@@ -269,7 +279,7 @@
     var container = document.getElementById("discover-feed");
     if (!container) return;
     if (!items.length) {
-      container.innerHTML = '<div class="empty-state"><h2>No sourced looks yet.</h2><p>MIKAYLA is building this city edit. Try another destination while the current search refreshes.</p></div>';
+      container.innerHTML = '<div class="empty-state"><h2>No sourced looks yet.</h2><p>This destination is not in the current curated edit. Choose a city that already has source-linked looks.</p></div>';
       return;
     }
     container.innerHTML = items.map(editorialCard).join("");
@@ -317,13 +327,12 @@
       var name = typeof piece === "string" ? piece : (piece.description || piece.category || piece.type || "Detected piece");
       var query = typeof piece === "string" ? item.city + " women " + piece : (piece.search_query || item.city + " women " + name);
       var note = typeof piece === "string" ? "" : (piece.style_notes || piece.trend_note || "");
-      return '<div class="drawer-piece"><div class="drawer-piece-heading"><h3>' + escapeHTML(name) + '</h3>' +
-        (piece && piece.trend_score ? '<small>' + escapeHTML(piece.trend_score) + '% city fit</small>' : '') + '</div>' +
+      return '<div class="drawer-piece"><div class="drawer-piece-heading"><h3>' + escapeHTML(name) + '</h3></div>' +
         (note ? '<p>' + escapeHTML(note) + '</p>' : '') +
-        '<p class="drawer-tier-note">' + (scanned ? 'AI-detected piece · ' : '') + 'closest similar searches · exact only when a verified catalogue confirms the product</p><div class="drawer-actions">' +
-          '<a class="is-primary" href="' + escapeHTML(shopLink("revolve", query, item.id)) + '" target="_blank" rel="noopener"><small>Contemporary · first edit</small><b>Revolve ↗</b></a>' +
-          '<a href="' + escapeHTML(shopLink("asos", query, item.id)) + '" target="_blank" rel="noopener"><small>Accessible</small><b>ASOS ↗</b></a>' +
-          '<a href="' + escapeHTML(shopLink("farfetch", query, item.id)) + '" target="_blank" rel="noopener"><small>Luxury</small><b>Farfetch ↗</b></a>' +
+        '<p class="drawer-tier-note">' + (scanned ? 'AI-detected piece · ' : '') + 'similar searches · exact only when a verified catalogue confirms the same product</p><div class="drawer-actions">' +
+          shopAnchor("revolve", query, item.id, "<small>Contemporary · first edit</small><b>Revolve ↗</b>", "is-primary") +
+          shopAnchor("asos", query, item.id, "<small>Accessible</small><b>ASOS ↗</b>") +
+          shopAnchor("farfetch", query, item.id, "<small>Luxury</small><b>Farfetch ↗</b>") +
         '</div></div>';
     }).join("");
   }
@@ -348,7 +357,7 @@
       }
       item.pieces = detected;
       results.innerHTML = '<div class="scan-result-intro"><p class="eyebrow">MIKAYLA visual scan</p><h3>' + escapeHTML(analysis.overall_vibe || "The complete look, detected.") + '</h3>' +
-        (analysis.city_styling_tip ? '<p>' + escapeHTML(analysis.city_styling_tip) + '</p>' : '') + '</div>' + drawerPiecesMarkup(detected, item, true);
+        (analysis.city_styling_tip ? '<p>' + escapeHTML(analysis.city_styling_tip) + '</p>' : '') + '</div>' + shopDisclosure() + drawerPiecesMarkup(detected, item, true);
       toast("The complete look is ready to shop.");
     } catch (error) {
       results.insertAdjacentHTML("afterbegin", '<p class="scan-status">' + escapeHTML(error.message || "The visual scan is temporarily unavailable.") + ' The curated shopping breakdown remains available below.</p>');
@@ -375,7 +384,7 @@
       '<div class="drawer-copy"><p class="eyebrow" id="drawer-title">' + escapeHTML(item.city) + ' · ' + escapeHTML(item.creator || item.source) + '</p>' +
       '<h2>' + escapeHTML(item.title) + '</h2><p>' + escapeHTML(item.signal) + '</p>' +
       (item.image ? '<button class="solid-button drawer-scan-button" type="button" data-scan-current-look>Scan every visible piece</button><p class="drawer-scan-note">The original stays attached above while MIKAYLA identifies the clothing, shoes, bag, jewellery, and accessories.</p>' : '') +
-      '<div data-scan-results aria-live="polite">' + drawerPiecesMarkup(pieces, item, false) + '</div>' +
+      '<div data-scan-results aria-live="polite">' + shopDisclosure() + drawerPiecesMarkup(pieces, item, false) + '</div>' +
       '<div class="feedback-row"><button type="button" data-drawer-save="' + escapeHTML(item.id) + '">' + (saved ? "Saved" : "Save inspiration") + '</button><button type="button" data-feedback="love">Love this</button><button type="button" data-feedback="not-style">Not my style</button><button type="button" data-feedback="hide">Hide</button></div>' +
       '<p class="shopping-note">Shopping is curated inside MIKAYLA; checkout opens the retailer. Results remain labelled similar until a verified product catalogue confirms an exact item.</p></div>';
     backdrop.hidden = false;
@@ -427,28 +436,28 @@
           var platforms = Array.isArray(data.sourcePlatforms) && data.sourcePlatforms.length
             ? data.sourcePlatforms.join(" · ")
             : "Pinterest · Instagram · TikTok";
-          var trendText = Array.isArray(data.trendKeywords) && data.trendKeywords.length
-            ? " · rising now: " + data.trendKeywords.slice(0, 3).map(function (trend) { return trend.keyword; }).join(", ")
+          var growing = Array.isArray(data.trendKeywords)
+            ? data.trendKeywords.filter(function (trend) { return Number(trend.growth) > 0; }).slice(0, 3)
+            : [];
+          var trendText = growing.length
+            ? " · Pinterest search growth: " + growing.map(function (trend) { return trend.keyword; }).join(", ")
             : "";
           status.innerHTML = '<span></span><div><b>Live city style signals</b><small>Refreshed ' +
             escapeHTML(new Date(data.updatedAt).toLocaleString()) + ' · ' + escapeHTML(platforms) + escapeHTML(trendText) + '</small></div>';
         }
       } else {
-        var searchedCity = city && city !== "All" ? city : "";
-        var curatedForCity = searchedCity ? feed.filter(function (item) { return item.city.toLowerCase() === searchedCity.toLowerCase(); }) : feed.slice();
-        state.signals = curatedForCity.length ? feed.slice() : fallbackCitySignals(searchedCity);
+        state.signals = feed.filter(isCuratedLook);
         state.signalMode = "curated";
         if (status) {
+          var searchedCity = city && city !== "All" ? city : "";
           var liveSearch = searchedCity
             ? ' <a href="https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(searchedCity + " street style women outfit") + '" target="_blank" rel="noopener">Open current Pinterest search ↗</a>'
             : "";
-          status.innerHTML = '<span></span><div><b>Curated public references</b><small>Automatic city discovery is being connected.' + liveSearch + '</small></div>';
+          status.innerHTML = '<span></span><div><b>Curated public references</b><small>Showing curated looks with source links.' + liveSearch + '</small></div>';
         }
       }
     } catch (_) {
-      var offlineCity = city && city !== "All" ? city : "";
-      var offlineCurated = offlineCity ? feed.filter(function (item) { return item.city.toLowerCase() === offlineCity.toLowerCase(); }) : feed.slice();
-      state.signals = offlineCurated.length ? feed.slice() : fallbackCitySignals(offlineCity);
+      state.signals = feed.filter(isCuratedLook);
     }
     renderDiscover();
   }
@@ -503,15 +512,14 @@
       pieces.map(function (piece) {
         var name = piece.description || piece.category || piece.type || "Detected piece";
         var query = piece.search_query || name;
-        return '<article class="piece-result"><header><h3>' + escapeHTML(name) + '</h3>' +
-          (piece.trend_score ? '<small>' + escapeHTML(piece.trend_score) + '% city fit</small>' : "") + '</header>' +
-          '<p>' + escapeHTML(piece.style_notes || piece.trend_note || "Shop the silhouette and styling effect at the price level that suits you.") + '</p>' +
+        return '<article class="piece-result"><header><h3>' + escapeHTML(name) + '</h3></header>' +
+          '<p>' + escapeHTML(piece.style_notes || piece.trend_note || "Similar searches for this piece. Exact only when a verified catalogue confirms the same product.") + '</p>' +
           '<div class="tier-links">' +
-            '<a class="is-primary" href="' + escapeHTML(shopLink("revolve", query, "visual")) + '" target="_blank" rel="noopener"><small>Contemporary · first edit</small><b>Modern edit ↗</b></a>' +
-            '<a href="' + escapeHTML(shopLink("asos", query, "visual")) + '" target="_blank" rel="noopener"><small>Accessible</small><b>Budget edit ↗</b></a>' +
-            '<a href="' + escapeHTML(shopLink("farfetch", query, "visual")) + '" target="_blank" rel="noopener"><small>Luxury</small><b>Investment edit ↗</b></a>' +
+            shopAnchor("revolve", query, "visual", "<small>Contemporary · first edit</small><b>Modern edit ↗</b>", "is-primary") +
+            shopAnchor("asos", query, "visual", "<small>Accessible</small><b>Budget edit ↗</b>") +
+            shopAnchor("farfetch", query, "visual", "<small>Luxury</small><b>Investment edit ↗</b>") +
           '</div></article>';
-      }).join("");
+      }).join("") + shopDisclosure();
   }
 
   async function submitVisual(event) {
@@ -611,7 +619,7 @@
       : "") +
       gaps.map(function (gap) {
         var query = gap.search_query || gap.item;
-        return '<p class="gap-line">Suggested gap · ' + escapeHTML(gap.item) + ' <a href="' + escapeHTML(shopLink("revolve", query, "itinerary")) + '" target="_blank" rel="noopener">Shop options ↗</a></p>';
+        return '<p class="gap-line">Suggested gap · ' + escapeHTML(gap.item) + ' ' + shopAnchor("revolve", query, "itinerary", "Shop options ↗") + '</p>';
       }).join("");
   }
 
@@ -677,6 +685,7 @@
               renderLookAssignment(key) + '</div></article>';
           }).join("") + '</div></section>';
       }).join("");
+    if (container.querySelector("a[rel~='sponsored']")) container.insertAdjacentHTML("beforeend", shopDisclosure());
     bindAssignmentSelects(container);
     bindTripTools(container);
     container.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -806,7 +815,7 @@
       if (category === "tops") return ["tops", "dresses", "outerwear"].includes(item.category);
       return item.category === category;
     }).map(function (item) {
-      return { id: item.id, name: item.type || "Owned piece", note: [item.color, item.material].filter(Boolean).join(" · ") || "From your closet", price: 0, owned: true, category: category };
+      return { id: item.id, name: item.type || "Owned piece", note: [item.color, item.material].filter(Boolean).join(" · ") || "From your closet", owned: true, category: category };
     });
     return closetMatches.concat(studioDefaults[category] || []);
   }
@@ -822,7 +831,7 @@
           var active = state.mixer[category] && state.mixer[category].id === item.id;
           return '<button type="button" class="mixer-option' + (active ? " is-active" : "") + '" data-category="' + category + '" data-item="' + escapeHTML(item.id) + '">' +
             '<span><b>' + escapeHTML(item.name) + '</b><small>' + escapeHTML(item.note || "") + '</small></span>' +
-            '<span class="' + (item.owned ? "owned" : "") + '">' + (item.owned ? "Owned · $0" : "$" + item.price + " · shoppable") + '</span></button>';
+            '<span class="' + (item.owned ? "owned" : "") + '">' + (item.owned ? "Owned" : "Reference") + '</span></button>';
         }).join("") + '</div></section>';
     }).join("");
     mixer.querySelectorAll(".mixer-option").forEach(function (button) {
@@ -839,27 +848,24 @@
 
   function renderLookStack() {
     var stack = document.getElementById("look-stack");
-    var total = document.getElementById("look-total");
-    if (!stack || !total) return;
+    if (!stack) return;
     var chosen = Object.keys(state.mixer).map(function (category) {
       return { category: category, item: state.mixer[category] };
     });
     if (!chosen.length) {
       stack.innerHTML = '<div class="look-stack-empty">Choose one piece from each row.</div>';
-      total.textContent = "$0";
       return;
     }
     stack.innerHTML = chosen.map(function (choice) {
-      return '<div class="look-stack-item"><span>' + escapeHTML(choice.item.name) + '</span><small>' + (choice.item.owned ? "Owned" : "$" + choice.item.price) + '</small></div>';
+      return '<div class="look-stack-item"><span>' + escapeHTML(choice.item.name) + '</span><small>' + (choice.item.owned ? "Owned" : "Reference") + '</small></div>';
     }).join("");
-    total.textContent = "$" + chosen.reduce(function (sum, choice) { return sum + Number(choice.item.price || 0); }, 0);
   }
 
   function saveLook(event) {
     event.preventDefault();
     var pieces = Object.keys(state.mixer).map(function (category) {
       var item = state.mixer[category];
-      return { category: category, id: item.id, name: item.name, price: item.price || 0, owned: Boolean(item.owned), query: item.query || item.name };
+      return { category: category, id: item.id, name: item.name, owned: Boolean(item.owned), query: item.query || item.name };
     });
     if (pieces.length < 2) {
       toast("Choose at least two pieces before saving the look.");
@@ -874,6 +880,13 @@
     toast("Look saved. You can now assign it to the itinerary.");
   }
 
+  function lookSummary(look) {
+    var pieces = look.pieces || [];
+    var owned = pieces.filter(function (piece) { return piece.owned; }).length;
+    var count = pieces.length + (pieces.length === 1 ? " piece" : " pieces");
+    return owned ? count + " · " + owned + " owned" : count;
+  }
+
   function renderSavedLooks() {
     var container = document.getElementById("saved-looks-grid");
     if (!container) return;
@@ -882,10 +895,9 @@
       return;
     }
     container.innerHTML = state.savedLooks.map(function (look) {
-      var cost = (look.pieces || []).reduce(function (sum, piece) { return sum + Number(piece.price || 0); }, 0);
       return '<article class="saved-look" data-saved-look="' + escapeHTML(look.id) + '"><h3>' + escapeHTML(look.name) + '</h3>' +
         '<p>' + (look.pieces || []).map(function (piece) { return escapeHTML(piece.name); }).join(" · ") + '</p>' +
-        '<footer><span>' + (look.pieces || []).filter(function (piece) { return piece.owned; }).length + ' owned · $' + cost + ' new</span><button type="button">Delete</button></footer></article>';
+        '<footer><span>' + lookSummary(look) + '</span><button type="button">Delete</button></footer></article>';
     }).join("");
     container.querySelectorAll("[data-saved-look]").forEach(function (article) {
       article.querySelector("button").addEventListener("click", function () {
@@ -934,8 +946,7 @@
     hydratePinterest();
     looks.innerHTML = state.savedLooks.length
       ? state.savedLooks.map(function (look) {
-        var cost = (look.pieces || []).reduce(function (sum, piece) { return sum + Number(piece.price || 0); }, 0);
-        return '<article class="saved-look"><h3>' + escapeHTML(look.name) + '</h3><p>' + (look.pieces || []).map(function (piece) { return escapeHTML(piece.name); }).join(" · ") + '</p><footer><span>' + (look.pieces || []).filter(function (piece) { return piece.owned; }).length + ' owned · $' + cost + ' new</span><a href="#studio">Open studio →</a></footer></article>';
+        return '<article class="saved-look"><h3>' + escapeHTML(look.name) + '</h3><p>' + (look.pieces || []).map(function (piece) { return escapeHTML(piece.name); }).join(" · ") + '</p><footer><span>' + lookSummary(look) + '</span><a href="#studio">Open studio →</a></footer></article>';
       }).join("")
       : '<div class="saved-empty"><h3>No assembled looks yet.</h3><p>Build a complete look in the Outfit Studio, then assign it to any occasion on your trip.</p></div>';
   }
