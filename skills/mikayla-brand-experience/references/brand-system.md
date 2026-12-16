@@ -30,9 +30,10 @@ Avoid:
 ## Visual direction
 
 - Editorial restraint inspired by high-fashion houses, not copied from any one brand.
-- Black `#0B0B0A`, ivory `#F4F0E8`, paper `#FBFAF7`, warm grey `#77736C`, gold `#A9874A`.
-- Display: elegant serif with high contrast and disciplined italics.
-- Interface: clean grotesk or humanist sans serif.
+- Black `#0A0A0A`, white `#FFFFFF`, and surface `#F5F5F5`.
+- Use a strictly neutral grey only when a border or muted text needs a separate tone. Do not use ivory, paper beige, warm grey, or gold.
+- Display: Playfair Display.
+- Interface: Inter.
 - Use asymmetry and alternating image scale to create a magazine rhythm.
 - Use square corners or extremely restrained radius.
 - Keep motion short and purposeful: reveal, slide, crop, and focus.

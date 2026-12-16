@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MIKAYLA — Dress the City</title>
   <meta name="description" content="City-specific fashion intelligence for every place on your itinerary. Discover the dress code, shop the look, and plan from your own closet first.">
-  <meta name="theme-color" content="#0b0b0a">
+  <meta name="theme-color" content="#0A0A0A">
   <meta property="og:title" content="MIKAYLA — Dress the City">
   <meta property="og:description" content="Every city has its own dress code. MIKAYLA reads it.">
   <meta property="og:image" content="./public/mikayla-wordmark-reference.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/app.css">
 </head>
 <body>
@@ -65,7 +65,7 @@
       </div>
 
       <div class="manifesto-strip" aria-label="MIKAYLA principles">
-        <span>What is trending now</span><i></i>
+        <span>Curated looks</span><i></i>
         <span>Exact when verified</span><i></i>
         <span>Your closet remembered</span><i></i>
         <span>Every look complete</span>
@@ -114,7 +114,7 @@
       <header class="page-intro page-intro-dark">
         <p class="eyebrow">City style reader</p>
         <h1 id="discover-title">What people are actually <em>wearing there.</em></h1>
-        <p>Search a destination to see sourced creator references, current silhouettes, accessories, and shoppable interpretations.</p>
+        <p>Search a destination to see sourced creator references, current silhouettes, accessories, and similar pieces.</p>
       </header>
       <div class="discover-toolbar section-pad">
         <form id="discover-form" class="large-search">
@@ -129,7 +129,7 @@
         </datalist>
         <div class="signal-status" id="signal-status" role="status">
           <span></span>
-          <div><b>Curated public references</b><small>Automatic city discovery refreshes current, source-linked results.</small></div>
+          <div><b>Curated public references</b><small>Source-linked looks. Live discovery appears only when it is connected.</small></div>
         </div>
       </div>
       <div class="discover-summary section-pad">
@@ -148,6 +148,7 @@
       </div>
       <div class="masonry-feed section-pad" id="discover-feed" aria-live="polite"></div>
       <p class="shopping-note section-pad">Original creator posts stay linked to their source. Until verified product catalogues are connected, shopping results are clearly presented as similar retailer searches rather than exact matches.</p>
+      <p class="affiliate-disclosure section-pad">MIKAYLA may earn a commission if you buy through these links, at no extra cost to you.</p>
     </section>
 
     <section class="view" data-view="visual-shop" aria-labelledby="visual-title">
@@ -183,6 +184,7 @@
         </div>
       </div>
       <p class="shopping-note section-pad">Shopping results currently open direct retailer searches. Prices and availability are confirmed on the retailer’s website.</p>
+      <p class="affiliate-disclosure section-pad">MIKAYLA may earn a commission if you buy through these links, at no extra cost to you.</p>
     </section>
 
     <section class="view" data-view="plan" aria-labelledby="plan-title">
@@ -252,13 +254,12 @@
       <header class="page-intro page-intro-dark">
         <p class="eyebrow">Outfit studio</p>
         <h1 id="studio-title">Mix the pieces. <em>Dress the day.</em></h1>
-        <p>Build a complete outfit one row at a time. Owned pieces cost nothing; shoppable additions stay connected to their source.</p>
+        <p>Build a complete outfit one row at a time from pieces you own and studio references.</p>
       </header>
       <div class="studio-layout section-pad">
         <aside class="look-preview">
           <p class="eyebrow">Current look</p>
           <div id="look-stack" class="look-stack"></div>
-          <div class="look-total"><span>New pieces</span><strong id="look-total">$0</strong></div>
           <form id="save-look-form">
             <label>Look name<input id="look-name" placeholder="Saturday in Milan"></label>
             <button class="solid-button" type="submit">Save this look</button>

@@ -53,7 +53,6 @@ function fallbackCloset(body) {
       categories: ['casual', 'travel'],
       versatility_score: 7,
       styling_tip: 'Add the colour and category so MIKAYLA can match this piece more precisely.',
-      emoji: '👗',
       demo: true,
     };
   }
@@ -163,8 +162,7 @@ Return ONLY valid JSON — no markdown, no explanation, no code blocks.
   "style_tags": ["array of 2-4 style keywords e.g. 'minimalist', 'old money', 'coastal', 'boho', 'office chic', 'French girl'"],
   "categories": ["array from: favorite, work, weekend, casual, travel, evening — choose ALL that apply"],
   "versatility_score": number 1-10 "how many occasions this works for",
-  "styling_tip": "string — one sentence tip on how to wear or style this piece for maximum impact",
-  "emoji": "single emoji that best represents this item (for UI display)"
+  "styling_tip": "string — one sentence tip on how to wear or style this piece"
 }`;
 
   const response = await client.messages.create({
@@ -200,7 +198,7 @@ async function buildOutfits({ items, city, focus_categories }) {
 
   // Build a text description of each item for the prompt
   const itemList = items.map((it, i) =>
-    `Item ${i}: [${it.emoji || '👗'}] ${it.type} — ${it.color}${it.material ? ', ' + it.material : ''}${it.style_tags ? ' (' + it.style_tags.join(', ') + ')' : ''}`
+    `Item ${i}: ${it.type} — ${it.color}${it.material ? ', ' + it.material : ''}${it.style_tags ? ' (' + it.style_tags.join(', ') + ')' : ''}`
   ).join('\n');
 
   const cityLine = cityStyle ? `\nCity context: ${city} — ${cityStyle}` : '';
@@ -260,7 +258,7 @@ async function packForCity({ items, city, days }) {
   const tripDays   = days || 5;
 
   const itemList = items.map((it, i) =>
-    `Item ${i}: [${it.emoji || '👗'}] ${it.type} — ${it.color}${it.style_tags ? ' (' + it.style_tags.join(', ') + ')' : ''}`
+    `Item ${i}: ${it.type} — ${it.color}${it.style_tags ? ' (' + it.style_tags.join(', ') + ')' : ''}`
   ).join('\n');
 
   const prompt = `You are MIKAYLA's AI travel stylist. The user is packing for ${tripDays} days in ${city}.
